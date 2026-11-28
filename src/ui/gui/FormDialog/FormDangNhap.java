@@ -5,12 +5,8 @@ import javax.swing.border.*;
 import javax.swing.text.JTextComponent;
 import java.awt.*;
 import java.awt.event.*;
-import connectDB.ConnectDB;
 import dao.NhanVien_DAO;
 import entity.NhanVien;
-import java.sql.Connection;
-import java.sql.Statement;
-import java.sql.ResultSet;
 import java.sql.SQLException;
 // *** (Remove imports for GUI_NhanVienLeTan, GUI_NhanVienQuanLy - Application handles opening them) ***
 
@@ -33,21 +29,6 @@ public class FormDangNhap extends JFrame {
             // Initialize DAO
             nhanVienDAO = new NhanVien_DAO();
 
-            // Debug: Print NhanVien table data
-            try (Connection conn = ConnectDB.getConnection();
-                    Statement stmt = conn.createStatement();
-                    ResultSet rs = stmt.executeQuery("SELECT maNV, hoTen, matKhau FROM NhanVien")) {
-
-                System.out.println("\nDanh sách nhân viên trong DB:");
-                while (rs.next()) {
-                    System.out.println("MaNV: " + rs.getString("maNV")
-                            + " - HoTen: " + rs.getString("hoTen")
-                            + " - MatKhau: " + rs.getString("matKhau"));
-                }
-            } catch (SQLException e) {
-                System.err.println("Lỗi kiểm tra dữ liệu: " + e.getMessage());
-                e.printStackTrace();
-            }
         } catch (Exception e) {
             System.err.println("Lỗi khởi tạo DAO: " + e.getMessage());
             JOptionPane.showMessageDialog(this,

@@ -1,11 +1,11 @@
 package ui.gui.FormDialog;
 
+import ui.gui.UITheme;
 import dao.PhieuDatPhong_DAO;
 import dao.Phong_DAO;
 import entity.KhachHang;
 import entity.Phong;
 import event.EventDatPhong;
-import ui.gui.GUI_NhanVienLeTan;
 
 import javax.swing.*;
 import javax.swing.border.CompoundBorder;
@@ -67,7 +67,7 @@ public class HistoryCheckOutDialog extends JDialog {
         txtSearch = new JTextField(" Tìm theo mã đặt phòng, tên khách, số phòng, SĐT...");
         txtSearch.setForeground(Color.GRAY);
         txtSearch.setBorder(new CompoundBorder(
-                new LineBorder(GUI_NhanVienLeTan.CARD_BORDER),
+                new LineBorder(UITheme.CARD_BORDER),
                 new EmptyBorder(8, 10, 8, 10)
         ));
         txtSearch.addFocusListener(new FocusAdapter() {
@@ -93,7 +93,7 @@ public class HistoryCheckOutDialog extends JDialog {
         btnSearch.setContentAreaFilled(true);
         btnSearch.setBorderPainted(false);
         btnSearch.setFocusPainted(false);
-        btnSearch.setBackground(GUI_NhanVienLeTan.ACCENT_BLUE);
+        btnSearch.setBackground(UITheme.ACCENT_BLUE);
         btnSearch.setForeground(Color.WHITE);
         btnSearch.addActionListener(e -> loadData());
 
@@ -160,7 +160,7 @@ public class HistoryCheckOutDialog extends JDialog {
 
         JScrollPane scrollPane = new JScrollPane(table);
         scrollPane.getViewport().setBackground(Color.WHITE);
-        scrollPane.setBorder(new LineBorder(GUI_NhanVienLeTan.CARD_BORDER));
+        scrollPane.setBorder(new LineBorder(UITheme.CARD_BORDER));
         return scrollPane;
     }
 
@@ -168,7 +168,7 @@ public class HistoryCheckOutDialog extends JDialog {
         JPanel footer = new JPanel(new BorderLayout(10, 0));
         footer.setOpaque(false);
         lblTongSo = new JLabel("Tổng số: 0 đặt phòng đã check-out");
-        lblTongSo.setForeground(GUI_NhanVienLeTan.COLOR_TEXT_MUTED);
+        lblTongSo.setForeground(UITheme.COLOR_TEXT_MUTED);
         JButton btnClose = new JButton("Đóng");
         btnClose.addActionListener(e -> dispose());
         footer.add(lblTongSo, BorderLayout.WEST);
@@ -246,7 +246,7 @@ public class HistoryCheckOutDialog extends JDialog {
             setHorizontalAlignment(alignment); // Thiết lập căn lề
             // Tạo đường gạch dưới mờ và padding 2 bên để chữ không dính sát mép
             setBorder(new CompoundBorder(
-                    new MatteBorder(0, 0, 1, 0, GUI_NhanVienLeTan.CARD_BORDER),
+                    new MatteBorder(0, 0, 1, 0, UITheme.CARD_BORDER),
                     new EmptyBorder(0, 10, 0, 10) // Padding trái phải 10px
             ));
         }
@@ -270,7 +270,7 @@ public class HistoryCheckOutDialog extends JDialog {
 
             // Padding trái 10px để chữ không dính sát mép
             setBorder(new CompoundBorder(
-                    new MatteBorder(0, 0, 1, 0, GUI_NhanVienLeTan.CARD_BORDER),
+                    new MatteBorder(0, 0, 1, 0, UITheme.CARD_BORDER),
                     new EmptyBorder(0, 10, 0, 10)
             ));
         }

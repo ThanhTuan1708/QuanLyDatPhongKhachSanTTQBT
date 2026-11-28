@@ -1,6 +1,7 @@
 package ui.gui.FormDialog;
 
 // SỬA: Import các lớp DAO và Entity cần thiết
+import ui.gui.UITheme;
 import dao.ChiTietHoaDon_DAO;
 import dao.HoaDon_DAO; // Chỉ cần DAO chính và DAO chi tiết
 import dao.KhuyenMai_DAO; // Thêm DAO Khuyến mãi
@@ -130,7 +131,7 @@ public class BillDialog extends JDialog {
 
         JButton btnPrint = new JButton(" In Hóa Đơn");
         // Sử dụng hằng số màu từ GUI_NhanVienLeTan
-        btnPrint.setBackground(GUI_NhanVienLeTan.ACCENT_BLUE);
+        btnPrint.setBackground(UITheme.ACCENT_BLUE);
         btnPrint.setForeground(Color.WHITE); // Chữ trắng cho dễ đọc
         btnPrint.setFocusPainted(false);
         btnPrint.setBorder(new EmptyBorder(5, 15, 5, 15));
@@ -138,7 +139,7 @@ public class BillDialog extends JDialog {
 
         JButton btnDownload = new JButton(" Tải PDF");
         // Sử dụng hằng số màu từ GUI_NhanVienLeTan
-        btnDownload.setBackground(GUI_NhanVienLeTan.COLOR_GREEN);
+        btnDownload.setBackground(UITheme.COLOR_GREEN);
         btnDownload.setForeground(Color.WHITE); // Chữ trắng
         btnDownload.setFocusPainted(false); // Sửa lại: setFocusPainted
         btnDownload.setBorder(new EmptyBorder(5, 15, 5, 15));

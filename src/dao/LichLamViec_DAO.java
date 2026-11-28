@@ -57,8 +57,7 @@ public class LichLamViec_DAO {
     //tổng giờ làm
     public int tinhTongGioLamTrongTuan(String maNV) {
         int tongGio = 0;
-        try {
-            Connection con = ConnectDB.getConnection();
+        try (Connection con = ConnectDB.getConnection()) {
 
             String sql = """
             DECLARE @today DATE = CAST(GETDATE() AS DATE);
@@ -77,12 +76,13 @@ public class LichLamViec_DAO {
               AND caLam <> N'Nghỉ';
         """;
 
-            PreparedStatement ps = con.prepareStatement(sql);
-            ps.setString(1, maNV);
-            ResultSet rs = ps.executeQuery();
-
-            if (rs.next()) {
-                tongGio = rs.getInt("tongGio");
+            try (PreparedStatement ps = con.prepareStatement(sql)) {
+                ps.setString(1, maNV);
+                try (ResultSet rs = ps.executeQuery()) {
+                    if (rs.next()) {
+                        tongGio = rs.getInt("tongGio");
+                    }
+                }
             }
 
         } catch (SQLException e) {

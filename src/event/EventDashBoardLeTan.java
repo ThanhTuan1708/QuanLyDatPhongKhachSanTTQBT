@@ -1,7 +1,8 @@
 package event;
 
 
-import ui.gui.GUI_NhanVienLeTan;
+import ui.gui.GUI_CheckOut;
+import ui.gui.GUI_CheckIn;
 
 import javax.swing.*;
 import java.awt.*;
@@ -22,13 +23,13 @@ public class EventDashBoardLeTan {
             public void mouseClicked(MouseEvent e) {
 
                 if ("checkin".equalsIgnoreCase(type)) {
-                    GUI_NhanVienLeTan.GUI_CheckIn gui =
-                            new GUI_NhanVienLeTan.GUI_CheckIn(callback);
+                    GUI_CheckIn gui =
+                            new GUI_CheckIn(callback);
                     gui.setVisible(true);
 
                 } else if ("checkout".equalsIgnoreCase(type)) {
-                    GUI_NhanVienLeTan.GUI_CheckOut gui =
-                            new GUI_NhanVienLeTan.GUI_CheckOut(callback);
+                    GUI_CheckOut gui =
+                            new GUI_CheckOut(callback);
                     gui.setVisible(true);
                 }
             }

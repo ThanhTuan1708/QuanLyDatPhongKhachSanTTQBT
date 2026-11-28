@@ -19,7 +19,7 @@ public class DichVu_DAO {
 
         // SỬA TÊN CỘT Ở ĐÂY VÀ BỎ donViTinh
         String sql = "SELECT maDichVu, tenDichVu, gia, moTa FROM DichVu WHERE maDichVu = ?"; // <--- SỬA
-        try (PreparedStatement pstmt = con.prepareStatement(sql)) {
+        try (con; PreparedStatement pstmt = con.prepareStatement(sql)) {
             pstmt.setString(1, maDV);
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
@@ -59,7 +59,7 @@ public class DichVu_DAO {
 
         // SỬA TÊN CỘT VÀ BỎ donViTinh
         String sql = "SELECT maDichVu, tenDichVu, gia, moTa FROM DichVu ORDER BY tenDichVu"; // <--- SỬA
-        try (Statement stmt = con.createStatement();
+        try (con; Statement stmt = con.createStatement();
              ResultSet rs = stmt.executeQuery(sql)) {
             while (rs.next()) {
                 // SỬA TÊN CỘT VÀ BỎ donViTinh khỏi constructor
@@ -88,7 +88,7 @@ public class DichVu_DAO {
         Connection con = ConnectDB.getConnection();
         // SỬA TÊN CỘT VÀ BỎ donViTinh
         String sql = "INSERT INTO DichVu (maDichVu, tenDichVu, gia, moTa) VALUES (?, ?, ?, ?)"; // <--- SỬA
-        try (PreparedStatement pstmt = con.prepareStatement(sql)) {
+        try (con; PreparedStatement pstmt = con.prepareStatement(sql)) {
             pstmt.setString(1, dv.getMaDV());
             pstmt.setString(2, dv.getTenDV());
             pstmt.setDouble(3, dv.getGiaTien());
@@ -110,7 +110,7 @@ public class DichVu_DAO {
         // SỬA TÊN CỘT VÀ BỎ donViTinh
         String sql = "UPDATE DichVu SET tenDichVu = ?, gia = ?, moTa = ? " + // <--- SỬA
                 "WHERE maDichVu = ?"; // <--- SỬA
-        try (PreparedStatement pstmt = con.prepareStatement(sql)) {
+        try (con; PreparedStatement pstmt = con.prepareStatement(sql)) {
             pstmt.setString(1, dv.getTenDV());
             pstmt.setDouble(2, dv.getGiaTien());
             pstmt.setString(3, dv.getMoTa()); // <--- Bỏ donViTinh
@@ -133,7 +133,7 @@ public class DichVu_DAO {
         Connection con = ConnectDB.getConnection();
         // SỬA TÊN CỘT Ở ĐÂY
         String sql = "DELETE FROM DichVu WHERE maDichVu = ?"; // <--- SỬA
-        try (PreparedStatement pstmt = con.prepareStatement(sql)) {
+        try (con; PreparedStatement pstmt = con.prepareStatement(sql)) {
             pstmt.setString(1, maDV);
             int n = pstmt.executeUpdate();
             return n > 0;
@@ -147,7 +147,7 @@ public class DichVu_DAO {
     public boolean updateGiaDichVuByTen(String tenDV, double giaMoi) throws SQLException {
         Connection con = ConnectDB.getConnection();
         String sql = "UPDATE DichVu SET gia = ? WHERE tenDichVu = ?";
-        try (PreparedStatement pstmt = con.prepareStatement(sql)) {
+        try (con; PreparedStatement pstmt = con.prepareStatement(sql)) {
             pstmt.setDouble(1, giaMoi);
             pstmt.setString(2, tenDV);
             return pstmt.executeUpdate() > 0;

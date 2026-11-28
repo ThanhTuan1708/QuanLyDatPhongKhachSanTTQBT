@@ -61,7 +61,7 @@ public class ChiTietHoaDon_DAO {
                 "JOIN DichVu dv ON ctdv.maDichVu = dv.maDichVu " +
                 "WHERE ctdv.maHoaDon = ?";
 
-        try (PreparedStatement stmt = con.prepareStatement(sql)) {
+        try (con; PreparedStatement stmt = con.prepareStatement(sql)) {
             stmt.setString(1, maHD);
             try (ResultSet rs = stmt.executeQuery()) {
                 while (rs.next()) {
@@ -108,7 +108,7 @@ public class ChiTietHoaDon_DAO {
                 "JOIN TrangThaiPhong ttp ON p.maTrangThai = ttp.maTrangThai " +
                 "WHERE ctp.maHoaDon = ?";
 
-        try (PreparedStatement stmt = con.prepareStatement(sql)) {
+        try (con; PreparedStatement stmt = con.prepareStatement(sql)) {
             stmt.setString(1, maHD);
             try (ResultSet rs = stmt.executeQuery()) {
                 while (rs.next()) {

@@ -50,7 +50,7 @@ public class PhieuDatPhong_DAO {
     public boolean deletePhieuDatPhong(String maPhieu) throws SQLException {
         Connection con = ConnectDB.getConnection();
         String sql = "DELETE FROM PhieuDatPhong WHERE maPhieu = ?";
-        try (PreparedStatement pstmt = con.prepareStatement(sql)) {
+        try (con; PreparedStatement pstmt = con.prepareStatement(sql)) {
             pstmt.setString(1, maPhieu);
             int n = pstmt.executeUpdate();
             return n > 0;
@@ -61,54 +61,50 @@ public class PhieuDatPhong_DAO {
         }
     }
 
-    // SỬA: Hàm Check-in cập nhật cả trạng thái Phòng và Phiếu
+    // Check-in: cập nhật trạng thái Phiếu -> "Đã nhận phòng" và Phòng -> "Đang thuê"
     public boolean checkIn(String maPhieu, int maTrangThaiDaThue) throws SQLException {
-        Connection con = ConnectDB.getConnection();
-        String maPhong = findMaPhongByMaPhieu(con, maPhieu);
-        if (maPhong == null)
-            return false;
-
-        String sqlUpdatePhieu = "UPDATE PhieuDatPhong SET trangThai = N'Đã nhận phòng' WHERE maPhieu = ?";
-
-        try (PreparedStatement pstmt = con.prepareStatement(sqlUpdatePhieu)) {
-            // 1. Cập nhật trạng thái Phiếu -> "Đã nhận phòng"
-            pstmt.setString(1, maPhieu);
-            int n1 = pstmt.executeUpdate();
-
-            // 2. Cập nhật trạng thái Phòng -> "Đang thuê" (qua Phong_DAO)
-            Phong_DAO localPhongDAO = new Phong_DAO();
-            boolean n2 = localPhongDAO.updatePhongTrangThai(maPhong, maTrangThaiDaThue);
-
-            return n1 > 0 && n2;
-        } catch (SQLException e) {
-            e.printStackTrace();
-            throw e;
-        }
+        return capNhatPhieuVaPhong(maPhieu, "Đã nhận phòng", maTrangThaiDaThue);
     }
 
-    // SỬA: Hàm Check-out cập nhật cả trạng thái Phòng và Phiếu
+    // Check-out: cập nhật trạng thái Phiếu -> "Đã trả phòng" và Phòng -> "Đang dọn"
     public boolean checkOut(String maPhieu, int maTrangThaiDangDon) throws SQLException {
-        Connection con = ConnectDB.getConnection();
-        String maPhong = findMaPhongByMaPhieu(con, maPhieu);
-        if (maPhong == null)
-            return false;
+        return capNhatPhieuVaPhong(maPhieu, "Đã trả phòng", maTrangThaiDangDon);
+    }
 
-        // Cập nhật trạng thái phiếu và NGÀY TRẢ THỰC TẾ (nếu cần tính giờ)
-        String sqlUpdatePhieu = "UPDATE PhieuDatPhong SET trangThai = N'Đã trả phòng' WHERE maPhieu = ?";
+    /**
+     * Cập nhật trạng thái phiếu và trạng thái phòng trong CÙNG MỘT transaction,
+     * tránh trường hợp phiếu đã đổi trạng thái nhưng phòng thì chưa (hoặc ngược lại).
+     */
+    private boolean capNhatPhieuVaPhong(String maPhieu, String trangThaiPhieu, int maTrangThaiPhong)
+            throws SQLException {
+        try (Connection con = ConnectDB.getConnection()) {
+            String maPhong = findMaPhongByMaPhieu(con, maPhieu);
+            if (maPhong == null)
+                return false;
 
-        try (PreparedStatement pstmt = con.prepareStatement(sqlUpdatePhieu)) {
-            // 1. Cập nhật trạng thái Phiếu -> "Đã trả phòng"
-            pstmt.setString(1, maPhieu);
-            int n1 = pstmt.executeUpdate();
+            con.setAutoCommit(false);
+            try (PreparedStatement psPhieu = con.prepareStatement(
+                         "UPDATE PhieuDatPhong SET trangThai = ? WHERE maPhieu = ?");
+                 PreparedStatement psPhong = con.prepareStatement(
+                         "UPDATE Phong SET maTrangThai = ? WHERE maPhong = ?")) {
+                psPhieu.setString(1, trangThaiPhieu);
+                psPhieu.setString(2, maPhieu);
+                int n1 = psPhieu.executeUpdate();
 
-            // 2. Cập nhật trạng thái Phòng -> "Đang dọn"
-            Phong_DAO localPhongDAO = new Phong_DAO();
-            boolean n2 = localPhongDAO.updatePhongTrangThai(maPhong, maTrangThaiDangDon);
+                psPhong.setInt(1, maTrangThaiPhong);
+                psPhong.setString(2, maPhong);
+                int n2 = psPhong.executeUpdate();
 
-            return n1 > 0 && n2;
-        } catch (SQLException e) {
-            e.printStackTrace();
-            throw e;
+                if (n1 > 0 && n2 > 0) {
+                    con.commit();
+                    return true;
+                }
+                con.rollback();
+                return false;
+            } catch (SQLException e) {
+                con.rollback();
+                throw e;
+            }
         }
     }
 
@@ -159,7 +155,7 @@ public class PhieuDatPhong_DAO {
         }
         sql += " ORDER BY pdp.ngayNhanPhong DESC";
 
-        try (PreparedStatement stmt = con.prepareStatement(sql)) {
+        try (con; PreparedStatement stmt = con.prepareStatement(sql)) {
             // ... (Phần set tham số giữ nguyên như cũ) ...
             int paramIndex = 1;
             if (selectedFilterUI != null && !selectedFilterUI.equals("Tất cả")) {

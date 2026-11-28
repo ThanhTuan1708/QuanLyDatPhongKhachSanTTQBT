@@ -1,9 +1,9 @@
 package event;
 
+import ui.gui.PanelDichVuContent;
 import dao.DichVu_DAO;
 import entity.DichVu;
 import ui.gui.FormDialog.DichVuFormDialog;
-import ui.gui.GUI_NhanVienLeTan;
 
 import javax.swing.*;
 import java.awt.*;
@@ -14,11 +14,11 @@ import java.util.stream.Collectors;
 
 public class EventDichVu {
 
-    private GUI_NhanVienLeTan.PanelDichVuContent view;
+    private PanelDichVuContent view;
     private DichVu_DAO dichVuDAO;
     private List<DichVu> danhSachDichVuFull;
 
-    public EventDichVu(GUI_NhanVienLeTan.PanelDichVuContent view) {
+    public EventDichVu(PanelDichVuContent view) {
         this.view = view;
         try {
             this.dichVuDAO = new DichVu_DAO();

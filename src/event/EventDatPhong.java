@@ -1,10 +1,10 @@
 package event;
 
+import ui.gui.UITheme;
 import connectDB.ConnectDB;
-import ui.gui.GUI_NhanVienLeTan.PanelDatPhongContent;
+import ui.gui.PanelDatPhongContent;
 import ui.gui.FormDialog.BillDialog;
 import ui.gui.FormDialog.BookingFormDialog;
-import ui.gui.GUI_NhanVienLeTan;
 import entity.*;
 import dao.*;
 
@@ -18,14 +18,10 @@ import javax.swing.event.DocumentListener;
 import java.awt.*;
 import java.sql.Connection;
 import java.sql.SQLException;
-import java.sql.Timestamp;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
-import java.text.SimpleDateFormat;
-import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
@@ -336,7 +332,7 @@ public class EventDatPhong {
                     new EmptyBorder(10, 10, 10, 10)));
         } else {
             card.setBorder(BorderFactory.createCompoundBorder(
-                    new LineBorder(GUI_NhanVienLeTan.CARD_BORDER),
+                    new LineBorder(UITheme.CARD_BORDER),
                     new EmptyBorder(10, 10, 10, 10)));
         }
         card.revalidate();

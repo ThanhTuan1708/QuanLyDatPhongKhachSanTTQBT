@@ -163,7 +163,11 @@ public class NhanVien_DAO {
             stmt.setString(2, nv.getSoDT());
             stmt.setString(3, nv.getEmail());
             stmt.setString(4, nv.getCCCD());
-            stmt.setDate(5, Date.valueOf(nv.getNgaySinh()));
+            if (nv.getNgaySinh() != null) {
+                stmt.setDate(5, Date.valueOf(nv.getNgaySinh()));
+            } else {
+                stmt.setNull(5, java.sql.Types.DATE);
+            }
             stmt.setString(6, nv.getGioiTinh() != null ? nv.getGioiTinh().toString() : "Khác");
             stmt.setInt(7, nv.getChucVu() != null ? nv.getChucVu().getId() : 0);
             stmt.setString(8, nv.getMatKhau());
@@ -187,11 +191,10 @@ public class NhanVien_DAO {
         WHERE maNV = ? AND matKhau = ?
     """;
 
-        try (PreparedStatement pstmt = con.prepareStatement(sql)) {
+        try (con; PreparedStatement pstmt = con.prepareStatement(sql)) {
             pstmt.setString(1, maNV);
             pstmt.setString(2, matKhau);
 
-            System.out.println("Thực hiện truy vấn với maNV=" + maNV + ", matKhau=" + matKhau);
 
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
@@ -242,7 +245,7 @@ public class NhanVien_DAO {
 
         String sql = "SELECT * FROM NhanVien WHERE maNV = ?";
 
-        try (PreparedStatement pstmt = con.prepareStatement(sql)) {
+        try (con; PreparedStatement pstmt = con.prepareStatement(sql)) {
             pstmt.setString(1, maNV);
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {

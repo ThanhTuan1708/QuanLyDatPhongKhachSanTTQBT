@@ -193,13 +193,17 @@ public class Phong_DAO {
                 "LEFT JOIN (SELECT DISTINCT maPhong FROM PhieuDatPhong) pdp ON p.maPhong = pdp.maPhong " +
                 "WHERE 1=1";
 
-        // Thêm điều kiện lọc theo khoảng thời gian
+        // Lọc theo khoảng thời gian: loại các phòng có phiếu đặt CHỒNG LẤN với [tuNgay, denNgay)
+        // (2 khoảng chồng lấn khi ngayNhan < denNgay VÀ ngayTra > tuNgay).
+        // So sánh theo NGÀY để khách trả phòng và khách nhận phòng cùng ngày không bị tính là trùng.
+        // Phiếu đã trả phòng không còn giữ phòng nên được bỏ qua.
         if (tuNgay != null && denNgay != null) {
-            sql += " AND (p.maPhong NOT IN (" +
-                    "SELECT DISTINCT pdp2.maPhong " +
+            sql += " AND p.maPhong NOT IN (" +
+                    "SELECT pdp2.maPhong " +
                     "FROM PhieuDatPhong pdp2 " +
-                    "WHERE (pdp2.ngayTraPhong > ? AND pdp2.ngayNhanPhong < ?)" +
-                    ") OR p.maTrangThai = 1)"; // 1 = Sẵn sàng
+                    "WHERE pdp2.maPhong IS NOT NULL " +
+                    "  AND CAST(pdp2.ngayTraPhong AS DATE) > ? AND CAST(pdp2.ngayNhanPhong AS DATE) < ? " +
+                    "  AND (pdp2.trangThai IS NULL OR pdp2.trangThai <> N'Đã trả phòng'))";
         }
 
         // Thêm điều kiện lọc Loại phòng
@@ -227,8 +231,8 @@ public class Phong_DAO {
 
             // Set các tham số ngày trước
             if (tuNgay != null && denNgay != null) {
-                stmt.setDate(paramIndex++, new java.sql.Date(denNgay.getTime())); // ngayTra >= tuNgay
-                stmt.setDate(paramIndex++, new java.sql.Date(tuNgay.getTime())); // ngayNhan <= denNgay
+                stmt.setDate(paramIndex++, new java.sql.Date(tuNgay.getTime()));  // ngayTraPhong > tuNgay
+                stmt.setDate(paramIndex++, new java.sql.Date(denNgay.getTime())); // ngayNhanPhong < denNgay
             }
 
             // Tiếp tục với các tham số khác

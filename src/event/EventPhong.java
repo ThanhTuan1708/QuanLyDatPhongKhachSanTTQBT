@@ -35,7 +35,7 @@ public class EventPhong {
 
     // highlight-start
     // *** THÊM HẰNG SỐ NÀY ***
-    private static final int TT_PHONG_SAN_SANG = 1; // Giả sử 1 = Sẵn sàng
+    private static final int TT_PHONG_SAN_SANG = 0; // Mã "Sẵn sàng" trong bảng TrangThaiPhong
     // highlight-end
 
     // highlight-start
@@ -283,7 +283,7 @@ public class EventPhong {
         }
 
         try {
-            // Lấy mã "Sẵn sàng" từ CSDL (Giả sử là 1)
+            // Lấy mã "Sẵn sàng" từ CSDL (mặc định 0)
             TrangThaiPhongEntity ttSanSang = trangThaiPhongDAO.getTrangThaiPhongByTen("Sẵn sàng");
             int maTrangThaiSanSang = (ttSanSang != null) ? ttSanSang.getMaTrangThai() : TT_PHONG_SAN_SANG;
 

@@ -134,15 +134,20 @@ public class KhuyenMai_DAO {
     // highlight-start
     // *** THÊM CÁC HÀM THỐNG KÊ BỊ THIẾU ***
 
-    private int countKhuyenMaiByTrangThai(String trangThai) throws SQLException {
-        Connection con = ConnectDB.getConnection();
-        String sql = "SELECT COUNT(*) FROM KhuyenMai WHERE trangThai = ?";
-        try (con; PreparedStatement stmt = con.prepareStatement(sql)) {
-            stmt.setString(1, trangThai);
-            try (ResultSet rs = stmt.executeQuery()) {
-                if (rs.next()) {
-                    return rs.getInt(1);
-                }
+    /**
+     * Đếm khuyến mãi đang hoạt động / hết hạn theo NGÀY ÁP DỤNG, giống cách màn hình Khuyến mãi
+     * tính (cột trangThai trong CSDL không đáng tin vì có thể lưu giá trị khác như '1').
+     * Đang hoạt động: ngayBatDau <= hôm nay <= ngayKetThuc; còn lại tính là hết hạn.
+     */
+    private int countKhuyenMaiTheoNgay(boolean dangHoatDong) throws SQLException {
+        String dieuKien = "ngayBatDau <= CAST(GETDATE() AS DATE) AND ngayKetThuc >= CAST(GETDATE() AS DATE)";
+        String sql = "SELECT COUNT(*) FROM KhuyenMai WHERE "
+                + (dangHoatDong ? dieuKien : "NOT (" + dieuKien + ") OR ngayBatDau IS NULL OR ngayKetThuc IS NULL");
+        try (Connection con = ConnectDB.getConnection();
+             PreparedStatement stmt = con.prepareStatement(sql);
+             ResultSet rs = stmt.executeQuery()) {
+            if (rs.next()) {
+                return rs.getInt(1);
             }
         } catch (SQLException e) {
             e.printStackTrace();
@@ -165,11 +170,11 @@ public class KhuyenMai_DAO {
     }
 
     public int countKhuyenMaiDangHoatDong() throws SQLException {
-        return countKhuyenMaiByTrangThai("Đang hoạt động");
+        return countKhuyenMaiTheoNgay(true);
     }
 
     public int countKhuyenMaiHetHan() throws SQLException {
-        return countKhuyenMaiByTrangThai("Hết hạn");
+        return countKhuyenMaiTheoNgay(false);
     }
 
     // *** KẾT THÚC THÊM HÀM ***

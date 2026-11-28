@@ -52,7 +52,7 @@ public class GUI_NhanVienQuanLy extends JFrame {
 
     public GUI_NhanVienQuanLy(NhanVien nhanVien) throws SQLException {
         this(); // gọi constructor mặc định của class (phải tồn tại)
-        this.maNV = maNV;
+        this.maNV = (nhanVien != null) ? nhanVien.getMaNV() : null;
         initAfterLogin();
     }
 
@@ -68,7 +68,9 @@ public class GUI_NhanVienQuanLy extends JFrame {
                         if (rs.next()) {
                             String hoTen = rs.getString("hoTen");
                             int maLoai = rs.getInt("maLoaiNV");
-                            String roleText = (maLoai == 1) ? "Quản lý" : (maLoai == 2) ? "Lễ tân" : "Nhân viên";
+                            // Dùng enum để khớp mã trong CSDL (1 = Lễ tân, 2 = Quản lý)
+                            LoaiNhanVien loai = LoaiNhanVien.fromId(maLoai);
+                            String roleText = (loai == LoaiNhanVien.KHAC) ? "Nhân viên" : loai.getLabel();
 
                             if (sidebarUserLabel != null)
                                 sidebarUserLabel.setText(hoTen);

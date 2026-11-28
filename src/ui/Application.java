@@ -1,16 +1,21 @@
 package ui;
 
 import javax.swing.*;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import java.sql.Connection;
+import java.sql.SQLException;
 
 import connectDB.ConnectDB;
+import entity.LoaiNhanVien;
 import entity.NhanVien;
 import ui.gui.FormDialog.FormDangNhap;
 import ui.gui.GUI_NhanVienLeTan;
 import ui.gui.GUI_NhanVienQuanLy;
-import entity.LoaiNhanVien;
-import java.sql.Connection;
-import java.sql.SQLException;
 
+/**
+ * Điểm khởi chạy ứng dụng.
+ */
 public class Application {
     public static NhanVien currentLoggedInNhanVien = null;
 
@@ -23,109 +28,73 @@ public class Application {
             // Vẫn tiếp tục chạy với giao diện mặc định
         }
 
-        // 2. Kết nối CSDL trước khi hiện form đăng nhập
-        try {
-            System.out.println("Đang kết nối CSDL...");
-            Connection conn = ConnectDB.getConnection(); 
-            if (conn != null && !conn.isClosed()) {
-                System.out.println("Kết nối CSDL thành công!");
-            } else {
-                throw new SQLException("Không thể tạo kết nối đến CSDL");
-            }
+        // 2. Kiểm tra kết nối CSDL trước khi hiện form đăng nhập
+        System.out.println("Đang kết nối CSDL...");
+        try (Connection conn = ConnectDB.getConnection()) {
+            System.out.println("Kết nối CSDL thành công: " + conn.getCatalog());
         } catch (SQLException e) {
             System.err.println("Lỗi kết nối CSDL: " + e.getMessage());
             JOptionPane.showMessageDialog(null,
-                "Không thể kết nối đến cơ sở dữ liệu!\nLỗi: " + e.getMessage(),
-                "Lỗi Khởi động",
-                JOptionPane.ERROR_MESSAGE);
+                    "Không thể kết nối đến cơ sở dữ liệu!\nLỗi: " + e.getMessage()
+                            + "\n\nKiểm tra SQL Server và file database.properties (xem README.md).",
+                    "Lỗi Khởi động",
+                    JOptionPane.ERROR_MESSAGE);
             System.exit(1);
             return;
         }
 
-        // 3. Chạy ứng dụng trong EDT
-        SwingUtilities.invokeLater(() -> {
-            try {
-                System.out.println("Khởi động ứng dụng...");
-                FormDangNhap login = new FormDangNhap();
-                login.setLocationRelativeTo(null); // Căn giữa form
-                login.setVisible(true);
+        // 3. Hiển thị form đăng nhập trên EDT
+        SwingUtilities.invokeLater(Application::hienThiDangNhap);
+    }
 
-                // Thread theo dõi form đăng nhập
-                new Thread(() -> {
-                    try {
-                        // Đợi cho đến khi form đóng
-                        while (login.isVisible()) {
-                            Thread.sleep(100);
-                        }
-
-                        // Lấy thông tin nhân viên đăng nhập
-                        currentLoggedInNhanVien = login.getLoggedInNhanVien();
-
-                        if (currentLoggedInNhanVien != null) {
-                            LoaiNhanVien roleEnum = currentLoggedInNhanVien.getChucVu();
-
-                            if (roleEnum != null) {
-                                // Chuyển về EDT để cập nhật UI
-                                SwingUtilities.invokeLater(() -> {
-                                    try {
-                                        System.out.println("Đăng nhập thành công. Vai trò: " + roleEnum.getLabel());
-
-                                        switch (roleEnum) {
-                                            case QUAN_LY:
-                                                new GUI_NhanVienQuanLy(currentLoggedInNhanVien).setVisible(true);
-                                                break;
-                                            case LE_TAN:
-                                                new GUI_NhanVienLeTan(currentLoggedInNhanVien).setVisible(true);
-                                                break;
-                                            default:
-                                                throw new Exception("Chức vụ không được hỗ trợ: " + roleEnum.getLabel());
-                                        }
-                                    } catch (Exception e) {
-                                        String message = "Lỗi khi mở giao diện: " + e.getMessage();
-                                        System.err.println(message);
-                                        JOptionPane.showMessageDialog(null, message, "Lỗi", JOptionPane.ERROR_MESSAGE);
-                                        System.exit(1);
-                                    }
-                                });
-                            } else {
-                                throw new Exception("Không thể xác định chức vụ cho nhân viên (Dữ liệu lỗi)");
-                            }
-                        } else {
-                            System.out.println("Đăng nhập thất bại hoặc đã hủy.");
-                            System.exit(0);
-                        }
-                    } catch (InterruptedException e) {
-                        Thread.currentThread().interrupt();
-                        System.err.println("Thread bị gián đoạn: " + e.getMessage());
-                    } catch (Exception e) {
-                        System.err.println("Lỗi: " + e.getMessage());
-                        JOptionPane.showMessageDialog(null,
-                            "Lỗi: " + e.getMessage(),
-                            "Lỗi Khởi động",
-                            JOptionPane.ERROR_MESSAGE);
-                        System.exit(1);
-                    }
-                }).start();
-
-            } catch (Exception e) {
-                System.err.println("Lỗi không mong đợi: " + e.getMessage());
-                JOptionPane.showMessageDialog(null,
-                    "Lỗi không mong đợi: " + e.getMessage(),
-                    "Lỗi Khởi động",
-                    JOptionPane.ERROR_MESSAGE);
-                System.exit(1);
+    /**
+     * Hiển thị form đăng nhập. Khi form đóng: nếu đăng nhập thành công thì mở giao diện
+     * theo vai trò, nếu người dùng đóng form thì thoát ứng dụng.
+     * Dùng chung cho lúc khởi động và khi đăng xuất.
+     */
+    public static void hienThiDangNhap() {
+        if (!SwingUtilities.isEventDispatchThread()) {
+            SwingUtilities.invokeLater(Application::hienThiDangNhap);
+            return;
+        }
+        currentLoggedInNhanVien = null;
+        FormDangNhap login = new FormDangNhap();
+        login.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosed(WindowEvent e) {
+                moGiaoDienTheoVaiTro(login.getLoggedInNhanVien());
             }
         });
+        login.setLocationRelativeTo(null);
+        login.setVisible(true);
+    }
 
-        // 4. Thiết lập hook để đóng kết nối CSDL khi thoát
-        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
-            System.out.println("Đang đóng kết nối CSDL...");
-            try {
-                ConnectDB.disconnect();
-                System.out.println("Đã đóng kết nối CSDL.");
-            } catch (SQLException e) {
-                System.err.println("Lỗi khi đóng kết nối CSDL: " + e.getMessage());
+    private static void moGiaoDienTheoVaiTro(NhanVien nhanVien) {
+        if (nhanVien == null) {
+            System.out.println("Đăng nhập thất bại hoặc đã hủy.");
+            System.exit(0);
+            return;
+        }
+
+        LoaiNhanVien vaiTro = nhanVien.getChucVu();
+        try {
+            if (vaiTro == LoaiNhanVien.QUAN_LY) {
+                currentLoggedInNhanVien = nhanVien;
+                new GUI_NhanVienQuanLy(nhanVien).setVisible(true);
+            } else if (vaiTro == LoaiNhanVien.LE_TAN) {
+                currentLoggedInNhanVien = nhanVien;
+                new GUI_NhanVienLeTan(nhanVien).setVisible(true);
+            } else {
+                throw new IllegalStateException(vaiTro == null
+                        ? "Không thể xác định chức vụ cho nhân viên (dữ liệu lỗi)"
+                        : "Chức vụ không được hỗ trợ: " + vaiTro.getLabel());
             }
-        }));
+        } catch (Exception e) {
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(null,
+                    "Lỗi khi mở giao diện: " + e.getMessage(),
+                    "Lỗi", JOptionPane.ERROR_MESSAGE);
+            System.exit(1);
+        }
     }
 }

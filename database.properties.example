@@ -1,0 +1,6 @@
+# Sao chép file này thành "database.properties" (cùng thư mục) rồi sửa cho phù hợp máy của bạn.
+# File database.properties đã được .gitignore nên mật khẩu sẽ không bị đẩy lên GitHub.
+# Có thể dùng biến môi trường DB_URL, DB_USER, DB_PASSWORD thay cho file này.
+db.url=jdbc:sqlserver://localhost:1433;databaseName=QuanLyKhachSan;encrypt=true;trustServerCertificate=true
+db.user=sa
+db.password=your_password_here

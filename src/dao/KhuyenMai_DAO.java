@@ -21,7 +21,7 @@ public class KhuyenMai_DAO {
         List<KhuyenMai> dsKM = new ArrayList<>();
         Connection con = ConnectDB.getConnection();
         String sql = "SELECT * FROM KhuyenMai";
-        try (Statement stmt = con.createStatement();
+        try (con; Statement stmt = con.createStatement();
              ResultSet rs = stmt.executeQuery(sql)) {
             while (rs.next()) {
                 // SỬA LỖI: Dùng constructor rỗng và setter
@@ -46,7 +46,7 @@ public class KhuyenMai_DAO {
         KhuyenMai km = null;
         Connection con = ConnectDB.getConnection();
         String sql = "SELECT * FROM KhuyenMai WHERE maKhuyenMai = ?";
-        try (PreparedStatement pstmt = con.prepareStatement(sql)) {
+        try (con; PreparedStatement pstmt = con.prepareStatement(sql)) {
             pstmt.setString(1, maKM);
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
@@ -72,7 +72,7 @@ public class KhuyenMai_DAO {
         Connection con = ConnectDB.getConnection();
         String sql = "INSERT INTO KhuyenMai (maKhuyenMai, tenKhuyenMai, chietKhau, ngayBatDau, ngayKetThuc, trangThai, luotSuDung) " +
                 "VALUES (?, ?, ?, ?, ?, ?, ?)";
-        try (PreparedStatement stmt = con.prepareStatement(sql)) {
+        try (con; PreparedStatement stmt = con.prepareStatement(sql)) {
             stmt.setString(1, km.getMaKhuyenMai());
             stmt.setString(2, km.getTenKhuyenMai());
             stmt.setDouble(3, km.getChietKhau());
@@ -122,7 +122,7 @@ public class KhuyenMai_DAO {
     public boolean deleteKhuyenMai(String maKM) throws SQLException {
         Connection con = ConnectDB.getConnection();
         String sql = "DELETE FROM KhuyenMai WHERE maKhuyenMai = ?";
-        try (PreparedStatement stmt = con.prepareStatement(sql)) {
+        try (con; PreparedStatement stmt = con.prepareStatement(sql)) {
             stmt.setString(1, maKM);
             return stmt.executeUpdate() > 0;
         } catch (SQLException e) {
@@ -137,7 +137,7 @@ public class KhuyenMai_DAO {
     private int countKhuyenMaiByTrangThai(String trangThai) throws SQLException {
         Connection con = ConnectDB.getConnection();
         String sql = "SELECT COUNT(*) FROM KhuyenMai WHERE trangThai = ?";
-        try (PreparedStatement stmt = con.prepareStatement(sql)) {
+        try (con; PreparedStatement stmt = con.prepareStatement(sql)) {
             stmt.setString(1, trangThai);
             try (ResultSet rs = stmt.executeQuery()) {
                 if (rs.next()) {
@@ -153,7 +153,7 @@ public class KhuyenMai_DAO {
     public int countAllKhuyenMai() throws SQLException {
         Connection con = ConnectDB.getConnection();
         String sql = "SELECT COUNT(*) FROM KhuyenMai";
-        try (PreparedStatement stmt = con.prepareStatement(sql);
+        try (con; PreparedStatement stmt = con.prepareStatement(sql);
              ResultSet rs = stmt.executeQuery()) {
             if (rs.next()) {
                 return rs.getInt(1);

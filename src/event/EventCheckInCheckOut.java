@@ -8,8 +8,7 @@ import entity.Phong;
 import ui.gui.FormDialog.HistoryCheckOutDialog;
 
 // Import các lớp inner class từ GUI_NhanVienLeTan
-import ui.gui.GUI_NhanVienLeTan;
-import ui.gui.GUI_NhanVienLeTan.PanelCheckInCheckOut;
+import ui.gui.PanelCheckInCheckOut;
 
 import javax.swing.*;
 import java.awt.*;
@@ -19,7 +18,6 @@ import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 
 /**
@@ -29,7 +27,7 @@ import java.util.List;
 public class EventCheckInCheckOut {
 
     // --- View & Dependencies ---
-    private GUI_NhanVienLeTan.PanelCheckInCheckOut view;
+    private PanelCheckInCheckOut view;
     private EventDatPhong eventController;
     private NhanVien nhanVienHienTai;
     private Frame ownerFrame;
@@ -48,7 +46,7 @@ public class EventCheckInCheckOut {
     /**
      * Constructor
      */
-    public EventCheckInCheckOut(GUI_NhanVienLeTan.PanelCheckInCheckOut view, NhanVien nv,
+    public EventCheckInCheckOut(PanelCheckInCheckOut view, NhanVien nv,
             EventDatPhong datPhongController) {
         this.view = view;
         this.nhanVienHienTai = nv;
@@ -352,7 +350,7 @@ public class EventCheckInCheckOut {
                         String phongInfo = maPhong + " - " + loaiPhong;
 
                         // 3. TẠO DIALOG VỚI 11 THAM SỐ
-                        GUI_NhanVienLeTan.PanelCheckInCheckOut.CheckInCustomerDialog dialog = new GUI_NhanVienLeTan.PanelCheckInCheckOut.CheckInCustomerDialog(
+                        PanelCheckInCheckOut.CheckInCustomerDialog dialog = new PanelCheckInCheckOut.CheckInCustomerDialog(
                                 ownerFrame, currentIndex, totalToProcess,
                                 maPhieu, phongInfo, thoiGian,
                                 soKhach, tenKH, sdt,

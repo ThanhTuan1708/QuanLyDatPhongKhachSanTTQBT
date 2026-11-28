@@ -15,10 +15,9 @@ public class LoaiPhong_DAO {
     public List<LoaiPhongEntity> getAllLoaiPhong() throws SQLException {
         List<LoaiPhongEntity> dsLoaiPhong = new ArrayList<>();
         Connection con = ConnectDB.getConnection();
-        if (con == null) return dsLoaiPhong;
 
         String sql = "SELECT * FROM LoaiPhong";
-        try (Statement stmt = con.createStatement();
+        try (con; Statement stmt = con.createStatement();
              ResultSet rs = stmt.executeQuery(sql)) {
 
             while (rs.next()) {
@@ -40,10 +39,9 @@ public class LoaiPhong_DAO {
     public LoaiPhongEntity getLoaiPhongById(int maLoaiPhong) throws SQLException {
         LoaiPhongEntity lp = null;
         Connection con = ConnectDB.getConnection();
-        if (con == null) return null;
 
         String sql = "SELECT * FROM LoaiPhong WHERE maLoaiPhong = ?";
-        try (PreparedStatement pstmt = con.prepareStatement(sql)) {
+        try (con; PreparedStatement pstmt = con.prepareStatement(sql)) {
             pstmt.setInt(1, maLoaiPhong);
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {

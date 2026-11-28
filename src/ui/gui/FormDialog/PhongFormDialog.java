@@ -1,12 +1,12 @@
 package ui.gui.FormDialog;
 
+import ui.gui.UITheme;
 import dao.LoaiPhong_DAO;
 import dao.TrangThaiPhong_DAO;
 import entity.LoaiPhongEntity;
 import entity.Phong;
 import entity.TrangThaiPhongEntity;
 import event.EventPhong;
-import ui.gui.GUI_NhanVienLeTan;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -47,7 +47,7 @@ public class PhongFormDialog extends JDialog {
         setSize(500, 450);
         setLocationRelativeTo(owner);
         setLayout(new BorderLayout(10, 10));
-        getContentPane().setBackground(GUI_NhanVienLeTan.COLOR_WHITE);
+        getContentPane().setBackground(UITheme.COLOR_WHITE);
         getRootPane().setBorder(new EmptyBorder(15, 15, 15, 15));
 
         add(createInputFormPanel(), BorderLayout.CENTER);
@@ -147,7 +147,7 @@ public class PhongFormDialog extends JDialog {
         JButton btnCancel = new JButton("Hủy");
         JButton btnSave = new JButton(isNew ? "Thêm mới" : "Lưu thay đổi");
 
-        btnSave.setBackground(GUI_NhanVienLeTan.ACCENT_BLUE);
+        btnSave.setBackground(UITheme.ACCENT_BLUE);
         btnSave.setForeground(Color.WHITE);
         btnSave.setFocusPainted(false);
         btnCancel.setFocusPainted(false);

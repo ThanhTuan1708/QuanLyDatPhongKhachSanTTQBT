@@ -42,7 +42,7 @@ public class Phong_DAO {
                 "JOIN LoaiPhong lp ON p.maLoaiPhong = lp.maLoaiPhong " +
                 "JOIN TrangThaiPhong ttp ON p.maTrangThai = ttp.maTrangThai " +
                 "WHERE p.maPhong = ?";
-        try (PreparedStatement pstmt = con.prepareStatement(sql)) {
+        try (con; PreparedStatement pstmt = con.prepareStatement(sql)) {
             pstmt.setString(1, maPhong);
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
@@ -90,7 +90,7 @@ public class Phong_DAO {
                 "JOIN LoaiPhong lp ON p.maLoaiPhong = lp.maLoaiPhong " +
                 "JOIN TrangThaiPhong ttp ON p.maTrangThai = ttp.maTrangThai " +
                 "ORDER BY p.maPhong";
-        try (Statement stmt = con.createStatement();
+        try (con; Statement stmt = con.createStatement();
                 ResultSet rs = stmt.executeQuery(sql)) {
 
             while (rs.next()) {
@@ -131,7 +131,7 @@ public class Phong_DAO {
         Connection con = ConnectDB.getConnection(); // Sửa: Dùng getInstance()
 
         String sql = "UPDATE Phong SET maTrangThai = ? WHERE maPhong = ?";
-        try (PreparedStatement pstmt = con.prepareStatement(sql)) {
+        try (con; PreparedStatement pstmt = con.prepareStatement(sql)) {
             pstmt.setInt(1, maTrangThaiMoi);
             pstmt.setString(2, maPhong);
             int n = pstmt.executeUpdate();
@@ -155,7 +155,7 @@ public class Phong_DAO {
         Connection con = ConnectDB.getConnection(); // Sửa: Dùng getInstance()
         String sql = "INSERT INTO Phong (maPhong, giaTienMotDem, moTa, soChua, maLoaiPhong, maTrangThai) " +
                 "VALUES (?, ?, ?, ?, ?, ?)";
-        try (PreparedStatement pstmt = con.prepareStatement(sql)) {
+        try (con; PreparedStatement pstmt = con.prepareStatement(sql)) {
             pstmt.setString(1, p.getMaPhong());
             pstmt.setDouble(2, p.getGiaTienMotDem());
             pstmt.setString(3, p.getMoTa());
@@ -222,11 +222,7 @@ public class Phong_DAO {
             sql += " AND ttp.maTrangThai = ?";
         }
 
-        // DEBUG: In ra câu SQL và giá trị tang
-        System.out.println("DEBUG SQL: " + sql);
-        System.out.println("DEBUG tang: " + tang + " -> P" + tang + "%");
-
-        try (PreparedStatement stmt = con.prepareStatement(sql)) {
+        try (con; PreparedStatement stmt = con.prepareStatement(sql)) {
             int paramIndex = 1;
 
             // Set các tham số ngày trước
@@ -292,7 +288,7 @@ public class Phong_DAO {
         // Câu lệnh SQL update
         String sql = "UPDATE Phong SET maLoaiPhong = ?, moTa = ?, soChua = ?, giaTienMotDem = ?, maTrangThai = ? WHERE maPhong = ?";
 
-        try (PreparedStatement stmt = con.prepareStatement(sql)) {
+        try (con; PreparedStatement stmt = con.prepareStatement(sql)) {
             // --- SỬA DÒNG NÀY: Đổi setString thành setInt ---
             // Vì maLoaiPhong là kiểu int
             stmt.setInt(1, p.getLoaiPhong().getMaLoaiPhong());
@@ -326,7 +322,7 @@ public class Phong_DAO {
     public boolean deletePhong(String maPhong) throws SQLException {
         Connection con = ConnectDB.getConnection();
         String sql = "DELETE FROM Phong WHERE maPhong = ?";
-        try (PreparedStatement pstmt = con.prepareStatement(sql)) {
+        try (con; PreparedStatement pstmt = con.prepareStatement(sql)) {
             pstmt.setString(1, maPhong);
             int n = pstmt.executeUpdate();
             return n > 0;

@@ -1,10 +1,10 @@
 package ui.gui.FormDialog;
 
+import ui.gui.UITheme;
 import entity.DichVu;
 import event.EventDatPhong;
 import dao.KhuyenMai_DAO;
 import entity.KhuyenMai;
-import ui.gui.GUI_NhanVienLeTan;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -225,7 +225,7 @@ public class BookingFormDialog extends JDialog {
         buttonPanel.setOpaque(false);
         JButton btnCancel = new JButton("Hủy");
         JButton btnConfirm = new JButton("Xác nhận");
-        btnConfirm.setBackground(GUI_NhanVienLeTan.ACCENT_BLUE);
+        btnConfirm.setBackground(UITheme.ACCENT_BLUE);
         btnConfirm.setForeground(Color.WHITE);
 
         btnCancel.addActionListener(e -> dispose());
@@ -250,7 +250,7 @@ public class BookingFormDialog extends JDialog {
                 TitledBorder.DEFAULT_JUSTIFICATION,
                 TitledBorder.DEFAULT_POSITION,
                 new Font("Segoe UI", Font.BOLD, 14),
-                GUI_NhanVienLeTan.ACCENT_BLUE);
+                UITheme.ACCENT_BLUE);
     }
 
     private void setupEventListeners() {
@@ -335,7 +335,7 @@ public class BookingFormDialog extends JDialog {
 
         JLabel nameLabel = new JLabel(km.getTenKhuyenMai());
         nameLabel.setFont(new Font("Segoe UI", Font.BOLD, 13));
-        nameLabel.setForeground(GUI_NhanVienLeTan.ACCENT_BLUE);
+        nameLabel.setForeground(UITheme.ACCENT_BLUE);
 
         String details = String.format("Mã: %s | Giảm: %.0f%%", km.getMaKhuyenMai(), km.getChietKhau());
         JLabel detailsLabel = new JLabel(details);

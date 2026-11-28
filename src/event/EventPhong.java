@@ -1,5 +1,6 @@
 package event;
 
+import ui.gui.PanelPhongContent;
 import dao.LoaiPhong_DAO;
 import dao.Phong_DAO;
 import dao.TrangThaiPhong_DAO;
@@ -7,7 +8,6 @@ import entity.LoaiPhongEntity;
 import entity.*;
 import entity.TrangThaiPhongEntity;
 import ui.gui.FormDialog.PhongFormDialog;
-import ui.gui.GUI_NhanVienLeTan;
 
 import javax.swing.*;
 import java.awt.Frame;
@@ -22,7 +22,7 @@ import java.util.stream.Collectors;
  */
 public class EventPhong {
 
-    private GUI_NhanVienLeTan.PanelPhongContent view;
+    private PanelPhongContent view;
     private Phong_DAO phongDAO;
     private LoaiPhong_DAO loaiPhongDAO;
     private TrangThaiPhong_DAO trangThaiPhongDAO;
@@ -40,7 +40,7 @@ public class EventPhong {
 
     // highlight-start
     // *** SỬA CONSTRUCTOR NÀY ***
-    public EventPhong(GUI_NhanVienLeTan.PanelPhongContent view, EventDatPhong datPhongController) {
+    public EventPhong(PanelPhongContent view, EventDatPhong datPhongController) {
         this.view = view;
         this.datPhongController = datPhongController; // <-- LƯU LẠI
         // highlight-end

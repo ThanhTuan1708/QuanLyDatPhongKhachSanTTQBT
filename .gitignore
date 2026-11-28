@@ -27,3 +27,22 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+### Build output ###
+*.class
+out/
+build/
+
+### IntelliJ (file cá nhân) ###
+.idea/workspace.xml
+.idea/copilot*.xml
+.idea/libraries/
+
+### Cấu hình CSDL cá nhân (chứa mật khẩu) - xem database.properties.example ###
+database.properties
+src/database.properties
+
+### File nén / tạm ###
+*.rar
+*.zip
+*.log
+Thumbs.db

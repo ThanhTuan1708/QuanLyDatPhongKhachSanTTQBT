@@ -3,7 +3,7 @@ package event;
 import dao.KhachHang_DAO;
 import entity.KhachHang;
 import ui.gui.FormDialog.KhachHangFormDialog;
-import ui.gui.GUI_NhanVienLeTan;
+import ui.gui.PanelKhachHangContent;
 
 
 import javax.swing.*;
@@ -11,10 +11,10 @@ import java.awt.*;
 import java.sql.SQLException;
 
 public class EventKhachHang{
-    private final GUI_NhanVienLeTan.PanelKhachHangContent view;
+    private final PanelKhachHangContent view;
     private final KhachHang_DAO dao;
 
-    public EventKhachHang(GUI_NhanVienLeTan.PanelKhachHangContent view, KhachHang_DAO dao) {
+    public EventKhachHang(PanelKhachHangContent view, KhachHang_DAO dao) {
         this.view = view;
         this.dao = dao;
     }

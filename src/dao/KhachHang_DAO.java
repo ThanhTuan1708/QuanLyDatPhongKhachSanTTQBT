@@ -141,9 +141,10 @@ public class KhachHang_DAO {
 
     // (Hàm add cũ - dùng kết nối riêng)
     public boolean addKhachHang(KhachHang kh) throws SQLException {
-        Connection con = ConnectDB.getConnection();
-        // Gọi hàm transaction mới, tự động commit
-        return addKhachHang(con, kh);
+        try (Connection con = ConnectDB.getConnection()) {
+            // Gọi hàm transaction mới, tự động commit
+            return addKhachHang(con, kh);
+        }
     }
 
     // highlight-start

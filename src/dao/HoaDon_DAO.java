@@ -37,7 +37,7 @@ public class HoaDon_DAO {
         // SỬA: Xóa maNV khỏi SQL
         String sql = "SELECT maHoaDon, ngayLap, VAT, hinhThucThanhToan, tongTien, maKH, maKhuyenMai FROM HoaDon WHERE maHoaDon = ?";
 
-        try (PreparedStatement stmt = con.prepareStatement(sql)) {
+        try (con; PreparedStatement stmt = con.prepareStatement(sql)) {
             stmt.setString(1, maHD);
 
             try (ResultSet rs = stmt.executeQuery()) {
@@ -128,7 +128,7 @@ public class HoaDon_DAO {
                 "  AND ctp.maPhong = pdp.maPhong " + // Ràng buộc: Phải đúng phòng trong phiếu
                 "ORDER BY hd.maHoaDon DESC"; // Lấy cái mới nhất
 
-        try (PreparedStatement stmt = con.prepareStatement(sql)) {
+        try (con; PreparedStatement stmt = con.prepareStatement(sql)) {
             stmt.setString(1, maPhieu);
             try (ResultSet rs = stmt.executeQuery()) {
                 if (rs.next()) {
@@ -145,7 +145,7 @@ public class HoaDon_DAO {
     public boolean updateHoaDon(HoaDon hd) throws SQLException {
         Connection con = ConnectDB.getConnection();
         String sql = "UPDATE HoaDon SET tongTien = ?, maKhuyenMai = ? WHERE maHoaDon = ?";
-        try (PreparedStatement stmt = con.prepareStatement(sql)) {
+        try (con; PreparedStatement stmt = con.prepareStatement(sql)) {
             stmt.setDouble(1, hd.getTongTien());
             stmt.setString(2, (hd.getKhuyenMai() != null) ? hd.getKhuyenMai().getMaKhuyenMai() : null);
             stmt.setString(3, hd.getMaHoaDon());

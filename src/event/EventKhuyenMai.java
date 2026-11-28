@@ -3,19 +3,18 @@ package event;
 import dao.KhuyenMai_DAO;
 import entity.KhuyenMai;
 import ui.gui.FormDialog.KhuyenMaiFormDialog;
-import ui.gui.GUI_NhanVienQuanLy;
+import ui.gui.PanelKhuyenMaiContent;
 
 import javax.swing.*;
 import java.awt.*;
-import java.sql.Date;
 import java.sql.SQLException;
 import java.time.LocalDate;
 
 public class EventKhuyenMai {
-    private final GUI_NhanVienQuanLy.PanelKhuyenMaiContent view;
+    private final PanelKhuyenMaiContent view;
     private final KhuyenMai_DAO dao;
 
-    public EventKhuyenMai(GUI_NhanVienQuanLy.PanelKhuyenMaiContent view, KhuyenMai_DAO dao) {
+    public EventKhuyenMai(PanelKhuyenMaiContent view, KhuyenMai_DAO dao) {
         this.view = view;
         this.dao = dao;
     }

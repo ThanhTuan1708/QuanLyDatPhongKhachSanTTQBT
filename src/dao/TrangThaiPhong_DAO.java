@@ -15,10 +15,9 @@ public class TrangThaiPhong_DAO {
     public List<TrangThaiPhongEntity> getAllTrangThaiPhong() throws SQLException {
         List<TrangThaiPhongEntity> dsTrangThai = new ArrayList<>();
         Connection con = ConnectDB.getConnection();
-        if (con == null) return dsTrangThai;
 
         String sql = "SELECT * FROM TrangThaiPhong";
-        try (Statement stmt = con.createStatement();
+        try (con; Statement stmt = con.createStatement();
              ResultSet rs = stmt.executeQuery(sql)) {
 
             while (rs.next()) {
@@ -39,11 +38,10 @@ public class TrangThaiPhong_DAO {
      */
     public TrangThaiPhongEntity getTrangThaiPhongById(int maTrangThai) throws SQLException {
         TrangThaiPhongEntity ttp = null;
-        Connection con = ConnectDB. getConnection();
-        if (con == null) return null;
+        Connection con = ConnectDB.getConnection();
 
         String sql = "SELECT * FROM TrangThaiPhong WHERE maTrangThai = ?";
-        try (PreparedStatement pstmt = con.prepareStatement(sql)) {
+        try (con; PreparedStatement pstmt = con.prepareStatement(sql)) {
             pstmt.setInt(1, maTrangThai);
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
@@ -66,10 +64,9 @@ public class TrangThaiPhong_DAO {
     public TrangThaiPhongEntity getTrangThaiPhongByTen(String tenTrangThai) throws SQLException {
         TrangThaiPhongEntity ttp = null;
         Connection con = ConnectDB.getConnection();
-        if (con == null) return null;
 
         String sql = "SELECT * FROM TrangThaiPhong WHERE tenTrangThai = ?";
-        try (PreparedStatement pstmt = con.prepareStatement(sql)) {
+        try (con; PreparedStatement pstmt = con.prepareStatement(sql)) {
             pstmt.setString(1, tenTrangThai);
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
